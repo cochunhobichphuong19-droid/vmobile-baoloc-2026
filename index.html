@@ -1,0 +1,61 @@
+<section class="section shop" id="shop">
+  <h2>Điện thoại & công nghệ nổi bật</h2>
+
+  <div class="filters">
+    <button onclick="setCategory('Tất cả')">Tất cả</button>
+    <button onclick="setCategory('Apple')">iPhone</button>
+    <button onclick="setCategory('Samsung')">Samsung</button>
+    <button onclick="setCategory('Phụ kiện')">Phụ kiện</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+const products = [
+  {
+    id: 1,
+    name: "iPhone 17 Pro Max 256GB",
+    cat: "Apple",
+    price: 37990000,
+    tag: "Bán chạy",
+    img: "photo-1592750475338-74b7b21085ab"
+  },
+  {
+    id: 2,
+    name: "Samsung Galaxy S26 Ultra 256GB",
+    cat: "Samsung",
+    price: 33990000,
+    tag: "Flagship",
+    img: "photo-1610945265064-0e34e5519bbf"
+  }
+];
+let cart = JSON.parse(
+  localStorage.getItem("maisone_cart") || "{}"
+);
+
+function addCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+
+  localStorage.setItem(
+    "maisone_cart",
+    JSON.stringify(cart)
+  );
+
+  renderCart();
+}
+@media (max-width: 650px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .navlinks {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+}
